@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EletroSegura | Eletricista Profissional - Atendimento Rápido e Seguro</title>
+    <!-- Fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',     // Azul escuro/grafite
+                            darker: '#020617',   // Fundo mais escuro
+                            amber: '#f59e0b',    // Amarelo/âmbar vibrante
+                            amberHover: '#d97706',
+                            whatsapp: '#25D366', // Verde oficial WhatsApp
+                            whatsappHover: '#1da851',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animação suave de pulso para o botão flutuante do WhatsApp */
+        @keyframes whatsapp-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        .btn-whatsapp-float {
+            animation: whatsapp-pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-amber selection:text-brand-dark">
+
+    <!-- ==================== CABEÇALHO FIXO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-amber flex items-center justify-center shadow-md shadow-brand-amber/20 group-hover:scale-105 transition-transform">
+                        <!-- Ícone de Raio (SVG) -->
+                        <svg class="w-6 h-6 text-brand-dark" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight text-white leading-none">Eletro<span class="text-brand-amber">Segura</span></span>
+                        <span class="text-[11px] font-medium text-slate-400 tracking-wider uppercase mt-0.5">Eletricista Profissional</span>
+                    </div>
+                </a>
+
+                <!-- Menu de Navegação (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Por que me escolher</a>
+                    <a href="#contato" class="text-sm font-medium text-slate-300 hover:text-brand-amber transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão Direto WhatsApp (Header) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="abrirWhatsApp('Olá! Vim pelo site EletroSegura e gostaria de solicitar um atendimento elétrico.')" 
+                            class="inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-green-500/20 transition-all hover:scale-105 active:scale-95">
+                        <!-- Ícone WhatsApp SVG -->
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Chamar no WhatsApp</span>
+                        <span class="sm:hidden">WhatsApp</span>
+                    </button>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-amber">Início</a>
+            <a href="#servicos" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-amber">Serviços</a>
+            <a href="#diferenciais" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-amber">Por que me escolher</a>
+            <a href="#contato" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-brand-amber">Contato</a>
+        </div>
+    </header>
+
+    <!-- ==================== SEÇÃO HERO ==================== -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-brand-dark overflow-hidden">
+        <!-- Efeitos visuais de fundo -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/15 via-brand-dark to-brand-dark pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Badge de Destaque -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-brand-amber text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-amber animate-ping"></span>
+                    Eletricista Residencial, Comercial e Emergência
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                    Problemas Elétricos? <br>
+                    <span class="text-brand-amber">Atendimento Rápido e Seguro</span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                    Resolva curtos-circuitos, quedas de energia, instalações e manutenções com quem entende do assunto. Atendimento direto e orçamento rápido pelo WhatsApp.
+                </p>
+
+                <!-- Botões CTA Principais (100% WhatsApp) -->
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="abrirWhatsApp('Olá! Estou com um problema/serviço elétrico e preciso de atendimento rápido. Pode me ajudar?')" 
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-extrabold text-lg px-9 py-4 rounded-2xl shadow-xl shadow-green-500/25 transition-all hover:scale-105 active:scale-95">
+                        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                        </svg>
+                        Chamar no WhatsApp Agora
+                    </button>
+
+                    <button onclick="abrirWhatsApp('Olá! Gostaria de pedir um orçamento sem compromisso para um serviço elétrico.')" 
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800 hover:border-slate-600 transition-colors">
+                        Pedir Orçamento no WhatsApp
+                    </button>
+                </div>
+
+                <!-- Selos de Confiança -->
+                <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-slate-200">
+                    <div class="flex items-center justify-center gap-2.5 bg-slate-800/40 py-3 px-4 rounded-xl border border-slate-800">
+                        <svg class="w-5 h-5 text-brand-amber shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span class="font-semibold text-sm">Atendimento 24h</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2.5 bg-slate-800/40 py-3 px-4 rounded-xl border border-slate-800">
+                        <svg class="w-5 h-5 text-brand-amber shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span class="font-semibold text-sm">Orçamento Rápido</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2.5 bg-slate-800/40 py-3 px-4 rounded-xl border border-slate-800">
+                        <svg class="w-5 h-5 text-brand-amber shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="font-semibold text-sm">Garantia no Serviço</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO DE SERVIÇOS ==================== -->
+    <section id="servicos" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-amber font-bold text-sm uppercase tracking-wider">O que fazemos</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark">Soluções Elétricas Completas</h2>
+                <p class="mt-4 text-slate-600 text-lg">Clique no botão do serviço desejado para já abrir uma conversa direta no WhatsApp com a mensagem pronta.</p>
+            </div>
+
+            <!-- Grid de Cards de Serviços -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200 hover:shadow-xl hover:border-brand-amber/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Instalação Elétrica Residencial e Comercial</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Passagem de fiação, montagem de circuitos novos, iluminação em LED e adequação elétrica para casas, apartamentos, lojas e escritórios.</p>
+                    </div>
+                    <button onclick="abrirWhatsApp('Olá! Gostaria de solicitar um orçamento para Instalação Elétrica Residencial/Comercial.')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        Solicitar no WhatsApp
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200 hover:shadow-xl hover:border-brand-amber/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Manutenção de Quadro de Luz</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Organização, troca de disjuntores, instalação de DR (proteção contra choques) e DPS (proteção contra raios e surtos elétricos).</p>
+                    </div>
+                    <button onclick="abrirWhatsApp('Olá! Gostaria de solicitar um orçamento para Manutenção de Quadro de Luz / Disjuntores.')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        Solicitar no WhatsApp
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200 hover:shadow-xl hover:border-brand-amber/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Troca de Tomadas e Interruptores</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Substituição de tomadas antigas, derretidas ou com mau contato. Instalação de tomadas 20A, interruptores paralelos e smart.</p>
+                    </div>
+                    <button onclick="abrirWhatsApp('Olá! Gostaria de solicitar um orçamento para Troca de Tomadas e Interruptores.')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        Solicitar no WhatsApp
+                    </button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200 hover:shadow-xl hover:border-brand-amber/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Instalação de Chuveiros e Ventiladores</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Instalação segura de chuveiros elétricos com conectores adequados (sem derreter fios), ventiladores de teto e luminárias.</p>
+                    </div>
+                    <button onclick="abrirWhatsApp('Olá! Gostaria de solicitar um orçamento para Instalação de Chuveiro ou Ventilador de Teto.')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        Solicitar no WhatsApp
+                    </button>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border-2 border-amber-400 hover:shadow-xl transition-all flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-3 right-3 bg-brand-amber text-brand-dark text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full">Urgente 24h</div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-amber text-brand-dark flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Atendimento de Emergência</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Curto-circuito, cheiro de queimado, falta de fase ou disjuntor desarmando sem parar? Atendimento rápido para restabelecer sua segurança.</p>
+                    </div>
+                    <button onclick="abrirWhatsApp('EMERGÊNCIA! Preciso de um eletricista com urgência agora. Pode me atender?')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        Chamar Emergência no WhatsApp
+                    </button>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200 hover:shadow-xl hover:border-brand-amber/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-amber flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-3">Laudos e Adequação</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Vistoria completa das instalações elétricas para prevenir incêndios, reduzir o consumo de energia e adequar seu imóvel à norma NBR 5410.</p>
+                    </div>
+                    <button onclick="abrirWhatsApp('Olá! Gostaria de solicitar um orçamento para Vistoria, Laudo ou Adequação Elétrica.')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold py-3 px-4 rounded-xl transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                        Solicitar no WhatsApp
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO DIFERENCIAIS ==================== -->
+    <section id="diferenciais" class="py-20 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-amber font-bold text-sm uppercase tracking-wider">Qualidade Garantida</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">Por que me escolher?</h2>
+                <p class="mt-4 text-slate-300 text-lg">Mais do que resolver o problema, entregamos tranquilidade para você e sua família.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Diferencial 1 -->
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 text-center hover:border-brand-amber/60 transition-colors">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Pontualidade</h3>
+                    <p class="text-slate-400 text-sm">Chegamos no horário combinado para você não perder tempo esperando.</p>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 text-center hover:border-brand-amber/60 transition-colors">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Normas NBR 5410</h3>
+                    <p class="text-slate-400 text-sm">Serviço executado seguindo rigorosamente as normas técnicas de segurança.</p>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 text-center hover:border-brand-amber/60 transition-colors">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Preço Justo</h3>
+                    <p class="text-slate-400 text-sm">Transparência total no orçamento antes de iniciar qualquer trabalho.</p>
+                </div>
+
+                <!-- Diferencial 4 -->
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 text-center hover:border-brand-amber/60 transition-colors">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-brand-amber/15 text-brand-amber flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Limpeza Pós-Serviço</h3>
+                    <p class="text-slate-400 text-sm">Deixamos o ambiente organizado e limpo após a conclusão da manutenção.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO FINAL CTA (SOMENTE WHATSAPP) ==================== -->
+    <section id="contato" class="py-20 bg-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative overflow-hidden bg-brand-dark rounded-3xl shadow-2xl border border-slate-800 p-10 sm:p-14 text-center">
+                <!-- Detalhes visuais de fundo -->
+                <div class="absolute -top-20 -right-20 w-72 h-72 bg-brand-amber/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-green-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/30 text-green-400 font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full mb-5">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        Atendimento Exclusivo pelo WhatsApp
+                    </span>
+
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                        Precisa de um Eletricista Agora?
+                    </h2>
+
+                    <p class="mt-4 text-slate-300 text-lg max-w-2xl mx-auto">
+                        Sem formulários demorados ou espera. Clique no botão abaixo, conte rapidamente o que você precisa e fale direto comigo pelo WhatsApp.
+                    </p>
+
+                    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="abrirWhatsApp('Olá! Vim pelo site EletroSegura e gostaria de falar com o eletricista para um orçamento.')" 
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-extrabold text-lg sm:text-xl px-10 py-5 rounded-2xl shadow-xl shadow-green-500/30 transition-all hover:scale-105 active:scale-95">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                            </svg>
+                            Falar Agora no WhatsApp
+                        </button>
+                    </div>
+
+                    <p class="mt-6 text-sm text-slate-400">
+                        ⚡ Resposta rápida • Orçamento sem compromisso • Atendimento 24h para emergências
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="bg-brand-darker text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2 text-white font-extrabold text-xl">
+                    <span class="text-brand-amber">⚡</span> EletroSegura
+                </div>
+                <p class="mt-2 text-sm">Área de atendimento: Toda a cidade e região metropolitana.</p>
+                <p class="text-sm">Horário: Segunda a Sábado das 08h às 19h | <span class="text-brand-amber font-semibold">Emergências 24h</span></p>
+            </div>
+            <div class="text-sm">
+                <p>&copy; <span id="ano-atual"></span> EletroSegura - Eletricista Profissional.</p>
+                <p class="text-slate-500 mt-1">Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <button onclick="abrirWhatsApp('Olá! Vim pelo site EletroSegura e gostaria de um orçamento rápido.')" 
+            aria-label="Falar no WhatsApp"
+            title="Falar no WhatsApp"
+            class="btn-whatsapp-float fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappHover text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-110 active:scale-95">
+        <svg class="w-9 h-9 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.94 11.94 0 005.88 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.67.96.98-3.58-.23-.37a9.88 9.88 0 01-1.52-5.3c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.9 7c0 5.46-4.44 9.88-9.96 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /**
+         * ====================================================================
+         * CONFIGURAÇÃO DO WHATSAPP
+         * TROQUE O NÚMERO ABAIXO PELO SEU PRÓPRIO NÚMERO DE WHATSAPP
+         * Formato obrigatório: Código do País (55) + DDD + Número (sem espaços ou traços)
+         * Exemplo: "5527999999999"
+         * ====================================================================
+         */
+        const NUMERO_WHATSAPP = "5511999999999";
+
+        /**
+         * Abre o WhatsApp em uma nova aba com a mensagem pré-preenchida.
+         * @param {string} mensagem - Texto que será preenchido no chat.
+         */
+        function abrirWhatsApp(mensagem) {
+            const textoCodificado = encodeURIComponent(mensagem);
+            const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${textoCodificado}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Atualiza o ano automaticamente no rodapé
+        document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+        // Controle do menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
